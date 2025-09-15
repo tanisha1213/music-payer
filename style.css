@@ -126,9 +126,112 @@ body {
 }
 
 /* responsive */
-@media (max-width:900px){
-  .sidebar { width:72px; }
-  .bottom-player { left:72px; }
-  .track-info { display:none; }
-  .card { width:140px; }
+/* Responsive adjustments */
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 72px; /* make sidebar narrower */
+  }
+
+  .sidebar .title,
+  .sidebar span {
+    display: none; /* hide text labels */
+  }
+
+  .nav-box,
+  .library-nav {
+    gap: 0;
+  }
+
+  .sidebar .nav-item {
+    padding: 12px; /* increase icon size touch target */
+    justify-content: center;
+  }
+
+  .footer {
+    display: none; /* hide footer */
+  }
+
+  .bottom-player {
+    left: 72px; /* adjust player position */
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .track-info,
+  .volume-control {
+    display: none; /* hide track info and volume control on small screens */
+  }
+  
+  .controls {
+    flex-grow: 1; /* controls take up remaining space */
+  }
+
+  .progress-container {
+    flex-grow: 2; /* progress bar takes more space */
+    max-width: unset;
+  }
+}
+
+@media (max-width: 600px) {
+  .layout {
+    flex-direction: column; /* stack sidebar and main content */
+  }
+
+  .sidebar {
+    width: 100%; /* sidebar becomes a top bar */
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 10px;
+    height: auto;
+  }
+
+  .sidebar .logo {
+    display: none; /* hide logo on super small screens to save space */
+  }
+
+  .nav-box,
+  .library-nav {
+    background: transparent;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .sidebar .nav-item {
+    flex-direction: column;
+    padding: 6px;
+  }
+
+  .sidebar .nav-item span {
+    display: block; /* show labels again */
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .main {
+    padding: 16px;
+    height: calc(100vh - 68px - 60px); /* adjust height for new top bar and bottom player */
+  }
+
+  .bottom-player {
+    left: 0; /* player takes full width */
+  }
+
+  .card-row {
+    justify-content: center; /* center cards for a better look */
+    gap: 12px;
+  }
+
+  .card {
+    width: 120px; /* make cards smaller */
+    padding: 8px;
+  }
+}
+
+@media (max-width: 400px) {
+  .card {
+    width: 100px; /* make cards even smaller for very narrow screens */
+  }
 }
