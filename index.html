@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Music Player</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Ionicons for icons -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <ion-icon name="play-circle-outline"></ion-icon>
+        <span class="title">Music Player</span>
+      </div>
+
+      <div class="nav-box">
+        <div class="nav-item" id="nav-home">
+          <ion-icon name="home-outline"></ion-icon>
+          <span>Home</span>
+        </div>
+        <div class="nav-item" id="nav-search">
+          <ion-icon name="search-outline"></ion-icon>
+          <span>Search</span>
+        </div>
+      </div>
+
+      <div class="library-nav">
+        <div class="nav-item" id="nav-library">
+          <ion-icon name="library-outline"></ion-icon>
+          <span>Your Library</span>
+        </div>
+        <div class="nav-item" id="create-playlist">
+          <ion-icon name="add-outline"></ion-icon><span>Create Playlist</span>
+        </div>
+        <div class="nav-item" id="liked-songs">
+          <ion-icon name="heart-outline"></ion-icon>
+          <span>Liked Songs</span>
+        </div>
+        <div class="nav-item" id="nav-playlist">
+          <ion-icon name="list-outline"></ion-icon>
+          <span>Playlist</span>
+        </div>
+      </div>
+
+      <div class="footer">🌐 English</div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <section id="home-section">
+        <h2>Trending Songs</h2>
+        <div class="card-row" id="home-cards"></div>
+      </section>
+
+      <section id="search-section" style="display:none;">
+        <h2>Search Songs</h2>
+        <input type="text" id="search-input" placeholder="Search by title or artist..." />
+        <div id="search-results" class="card-row"></div>
+      </section>
+      <!-- Playlists Section -->
+      <section id="playlist-section" style="display:none;">
+        <h2>Your Playlist</h2>
+        <div id="playlist-songs" class="card-row"></div>
+      </section>
+
+       <!-- Liked Songs Section -->
+      <section id="liked-section" style="display:none;">
+        <h2>Liked Songs</h2>
+        <div id="liked-songs-container" class="card-row"></div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Music Player -->
+    <div class="bottom-player">
+  <div class="track-info">
+    <span id="now-playing">Select a song</span>
+  </div>
+  <div class="controls">
+    <ion-icon id="prev-btn" name="play-skip-back-outline"></ion-icon>
+    <ion-icon id="play-btn" name="play-outline"></ion-icon>
+    <ion-icon id="next-btn" name="play-skip-forward-outline"></ion-icon>
+  </div>
+  
+  <!-- Progress bar with time -->
+  <div class="progress-container">
+    <span id="current-time">0:00</span>
+    <input type="range" id="progress-bar" class="progress-bar" value="0" min="0" step="1">
+    <span id="duration">0:00</span>
+  </div>
+
+  <div class="volume-control">
+    <ion-icon name="volume-high-outline"></ion-icon>
+    <input type="range" class="volume-bar" min="0" max="100" value="80">
+  </div>
+</div>
+
+
+  <!-- songs list (data) -->
+  <script src="songs.js"></script>
+
+  <!-- main logic -->
+  <script src="script.js"></script>
+</body>
+</html>

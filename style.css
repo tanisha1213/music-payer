@@ -1,0 +1,134 @@
+* { box-sizing: border-box; margin:0; padding:0; }
+:root {
+  --sidebar-w: 250px;
+  --accent: #61dafb;
+  --card-bg-1: #0f2246;
+  --card-bg-2: #1c3a70;
+}
+.main {
+  flex: 1;
+  padding: 28px;
+  overflow-y: auto;
+  background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.18));
+  height: calc(100vh - 68px); /* take full height minus bottom player */
+}
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, #050f22 0%, #0f2246 100%);
+  overflow-y: auto;  /* allow full page scrollbar */
+}
+
+/* Layout */
+.layout { display:flex; height:100vh; width:100vw; }
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-w);
+  background: #03081a;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  border-right: 1px solid rgba(255,255,255,0.03);
+}
+.logo { display:flex; align-items:center; gap:10px; font-size:18px; color:var(--accent); }
+.nav-box { background:#0e1628; padding:12px; border-radius:10px; display:flex; flex-direction:column; gap:10px; }
+.nav-item { display:flex; gap:12px; align-items:center; color:#b3b3b3; cursor:pointer; padding:6px; border-radius:8px; }
+.nav-item:hover { color:var(--accent); background: rgba(97,218,251,0.04); }
+
+/* Main */
+.main { flex:1; padding: 28px; overflow:auto; background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.18)); }
+
+/* Card row */
+.card-row { display:flex; flex-wrap:wrap; gap:20px; margin-top:12px; }
+
+/* Card */
+.card {
+  width:160px;
+  background: linear-gradient(135deg, var(--card-bg-1), var(--card-bg-2));
+  border-radius:12px;
+  padding:12px;
+  position:relative;
+  cursor:pointer;
+  overflow:hidden;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card:hover { transform: translateY(-6px) scale(1.03); box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+.card-img-container { position:relative; width:100%; height:140px; overflow:hidden; border-radius:8px; }
+.card img { width:100%; height:100%; object-fit:cover; display:block; }
+
+/* text */
+.card h4 { margin-top:8px; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.card p { font-size:12px; color:#c7d2dd; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* play button overlay */
+.play-button {
+  position:absolute;
+  bottom:10px; right:10px;
+  width:40px; height:40px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background: var(--accent); color:#000; opacity:0; transform:scale(.9);
+  transition: opacity .22s ease, transform .22s ease;
+}
+.card:hover .play-button { opacity:1; transform:scale(1.05); }
+
+/* Bottom player */
+.bottom-player {
+  position: fixed;
+  left: var(--sidebar-w);
+  right: 0;
+  bottom:0;
+  height:68px;
+  background: #0d1522;
+  display:flex;
+  gap:20px;
+  align-items:center;
+  padding:12px 20px;
+  border-top:1px solid rgba(255,255,255,0.03);
+  z-index:200;
+}
+.track-info { width:260px; font-size:13px; color:#ccc; }
+.controls { display:flex; gap:16px; align-items:center; flex:1; justify-content:center; }
+.controls ion-icon { font-size:26px; color:#bdbdbd; cursor:pointer; }
+.controls ion-icon:hover { color:#fff; transform:scale(1.08); transition:transform .12s ease; }
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 400px;
+}
+
+#current-time, #duration {
+  font-size: 12px;
+  color: #ccc;
+  width: 40px;
+  text-align: center;
+}
+
+
+.volume-control { display:flex; align-items:center; gap:8px; margin-left:auto; }
+.volume-bar { width:120px; accent-color:var(--accent); }
+
+/* search input */
+#search-input { width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background: rgba(0,0,0,0.3); color:#fff; margin-bottom:12px; }
+.like-btn {
+  font-size: 20px;
+  cursor: pointer;
+  color: gray; /* default */
+  transition: color 0.3s ease;
+}
+
+.like-btn.liked {
+  color: #c80000; 
+}
+
+/* responsive */
+@media (max-width:900px){
+  .sidebar { width:72px; }
+  .bottom-player { left:72px; }
+  .track-info { display:none; }
+  .card { width:140px; }
+}
